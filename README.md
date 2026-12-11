@@ -104,3 +104,9 @@ that the builder is there.
 
 The bash functions these commands call live in the dashboard's `core/scripts/functions`, and the
 plugin's own in `core/scripts/plugins/rag/functions/`.
+
+## Languages
+
+The strings this plugin draws are in `i18n/en.json`, written from the sources by the core's extractor, and translated in `i18n/ar.json`, which the manifest's `translations` ships. On a dashboard drawn in Arabic the plugin's menus, pages and settings labels are in Arabic; an older dashboard shows the English text.
+
+After changing a text a person reads, run `WORKSPACE_APP=<core>/core/workspace-app npm run i18n` and add its translation to each catalog: `npm test` fails on a string that is not in the catalogs.
