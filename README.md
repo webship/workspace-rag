@@ -1,18 +1,24 @@
 # @webship.co/workspace-rag
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-rag) · [GitHub](https://github.com/webship/workspace-rag) · [Issues](https://github.com/webship/workspace-rag/issues) · [Releases](https://github.com/webship/workspace-rag/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/rag) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 The **RAG** workspace of the [Webship Workspace](https://github.com/webship/workspace) dashboard:
 the `rag/` folder (type `sites`), its settings file (`core/config/workspace.rag.settings.yml`),
 its commands and its docs, as a plugin; the index builder, `cmd-tools-ragify.sh`, placed in every sites and
 code folder so a project is indexed from its own folder; and the RAG menu on every project row of those folders.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
-bash core/scripts/plugins.sh --require github:webship/workspace-rag
+bash core/scripts/plugins.sh --require @webship.co/workspace-rag
 bash core/scripts/plugins.sh --activate rag --with-needs     # puts `rag` on the workspaces list of settings.yml
 bash core/scripts/plugins.sh --install rag      # the folder, its settings file (once), its commands, its docs (once)
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require rag --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The settings file and the docs are placed once and never overwritten: they hold what you put there.
 `--deactivate` takes the workspace off the list; the folder and its content stay.
